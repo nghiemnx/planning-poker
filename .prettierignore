@@ -1,0 +1,19 @@
+# Build output
+.next
+out
+build
+
+# Dependencies
+node_modules
+
+# Logs
+*.log
+
+# Env files
+.env*
+
+# Lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb

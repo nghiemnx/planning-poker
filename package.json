@@ -1,15 +1,22 @@
 {
-  "name": "planing-poker",
+  "name": "planning-poker",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "yarn@1.22.22",
   "scripts": {
+    "preinstall": "node -e \"if (process.env.npm_execpath && !/yarn/.test(process.env.npm_execpath)) { console.error('Use yarn only.'); process.exit(1); }\"",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
+    "framer-motion": "^12.23.24",
     "next": "16.2.4",
+    "peerjs": "^1.5.5",
+    "qrcode.react": "^4.2.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -20,6 +27,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
+    "prettier": "^3.8.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
