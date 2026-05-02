@@ -1,4 +1,5 @@
 import { ButtonHTMLAttributes } from 'react';
+import { cn } from '@/lib/cn';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 
@@ -18,7 +19,14 @@ export const AppButton = ({
   children,
   ...rest
 }: AppButtonProps) => (
-  <button className={`${variantClass[variant]} ${className ?? ''}`.trim()} {...rest}>
+  <button
+    className={cn(
+      variantClass[variant],
+      'inline-flex items-center justify-center gap-2',
+      className
+    )}
+    {...rest}
+  >
     {children}
   </button>
 );

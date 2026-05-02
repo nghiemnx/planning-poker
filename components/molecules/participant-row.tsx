@@ -3,9 +3,10 @@ import { Voter } from '@/lib/types';
 type ParticipantRowProps = {
   voter: Voter;
   showVotes: boolean;
+  onKick?: (voter: Voter) => void;
 };
 
-export const ParticipantRow = ({ voter, showVotes }: ParticipantRowProps) => (
+export const ParticipantRow = ({ voter, showVotes, onKick }: ParticipantRowProps) => (
   <div className="participant-row">
     <div>
       <p className="text-base font-semibold text-on-surface">{voter.name}</p>
@@ -23,6 +24,17 @@ export const ParticipantRow = ({ voter, showVotes }: ParticipantRowProps) => (
         <span className="rounded-full bg-chip-ok-bg px-3 py-1 text-sm font-bold text-chip-ok-text">
           {voter.vote ?? '-'}
         </span>
+      )}
+      {onKick && (
+        <div className="mt-2">
+          <button
+            type="button"
+            className="rounded-full border border-error px-3 py-1 text-xs font-semibold text-error hover:bg-error-container"
+            onClick={() => onKick(voter)}
+          >
+            Kick
+          </button>
+        </div>
       )}
     </div>
   </div>

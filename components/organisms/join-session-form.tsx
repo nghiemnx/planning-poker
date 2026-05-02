@@ -41,6 +41,9 @@ export const JoinSessionForm = ({
       />
 
       <AppButton className="w-full" type="submit">
+        <span className="material-symbols-outlined" aria-hidden="true">
+          login
+        </span>
         Join Room
       </AppButton>
     </form>

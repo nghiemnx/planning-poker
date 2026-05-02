@@ -1,3 +1,5 @@
+import { cn } from '@/lib/cn';
+
 type LabeledInputProps = {
   id: string;
   label: string;
@@ -23,7 +25,7 @@ export const LabeledInput = ({
       id={id}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className={`input-field ${className ?? ''}`.trim()}
+      className={cn('input-field', className)}
       placeholder={placeholder}
     />
   </>
